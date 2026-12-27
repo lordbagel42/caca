@@ -1,0 +1,12 @@
+{
+    "buildCommand": "npm run build",
+    "outputDirectory": "site/dist",
+    "framework": "vite",
+    "functions": {
+        "api/**/*.js": { "maxDuration": 60 }
+    },
+    "rewrites": [
+        { "source": "/proxy", "destination": "/api/proxy" },
+        { "source": "/lcsc", "destination": "/api/lcsc" }
+    ]
+}

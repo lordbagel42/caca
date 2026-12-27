@@ -41,6 +41,12 @@ The build asks GitHub who has contributed, for the start page. Set `GITHUB_TOKEN
 
 Nothing else is needed: no special headers, no rewrites. Links from sites that keep other pages out can't be opened there, and the page says to download the file instead. Repos on GitHub, GitLab, Bitbucket and Codeberg open without the proxy. [LCSC's prices](prices.md) can't be looked up, and a parts list says so.
 
+### Vercel
+
+The root of this repository is ready for Vercel. Import it with the framework preset set to Vite, or let `vercel.json` provide the settings. Vercel runs `npm run build`, publishes `site/dist`, and runs the link proxy and [LCSC price lookup](prices.md) as Node functions.
+
+Vercel functions have a 60-second request limit in this configuration. That limit applies to proxy downloads as well as price lookups; larger or slower downloads should still be opened directly or dropped into the page.
+
 ### GitHub Pages
 
 In the repo's settings, under Pages, set the source to GitHub Actions. From then on every push to `main` puts the site there. Until then that step is skipped.
